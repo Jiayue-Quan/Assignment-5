@@ -1,7 +1,6 @@
 import { useState } from "react";
 import services from '../services/services.js'
 
-
 const Login = () => {
     const API = "http://localhost:3000";
     const [newUser, setnewUser] = useState("");    
@@ -10,9 +9,8 @@ const Login = () => {
     const handleLogin = (event) => {
         event.preventDefault();
 
-        services.loginOrRegister(newUser, newPassword, "login");
-
-        
+        services.loginOrRegister(newUser, newPassword, "login");     
+        window.location.reload();   
     }
 
     const handleRegister = () => {
@@ -33,10 +31,7 @@ const Login = () => {
             <p id="error"></p>
         </form>
     </div>
-        
-        
     )
-
 }
 
 export default Login;
