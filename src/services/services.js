@@ -40,9 +40,8 @@ const loginOrRegister = async (username, password, loginOrRegister) => {
     if (!res.ok) throw new Error(data.error);
 
     saveAuth(data);
-    console.log(data);
   } catch (err) {
-    throw new Error(err);
+    return "error";
   }
 }
 

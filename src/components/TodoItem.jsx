@@ -28,7 +28,6 @@ const TodoItem = ({callback, title, id}) => {
     const toggleTodo = (id) => {
         setIsChecked(!isChecked);
         services.toggleTodo(id, isChecked);
-        console.log("tgest')");
     }
 
     

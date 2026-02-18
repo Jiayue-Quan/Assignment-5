@@ -5,18 +5,36 @@ const Login = () => {
     const API = "http://localhost:3000";
     const [newUser, setnewUser] = useState("");    
     const [newPassword, setnewPassword] = useState("");    
+    const [errorMessage, setErrorMessage] = useState(false);
+    
 
-    const handleLogin = (event) => {
+    const handleLogin = async (event) => {
         event.preventDefault();
 
-        services.loginOrRegister(newUser, newPassword, "login");     
-        window.location.reload();   
+        const err = await services.loginOrRegister(newUser, newPassword, "login");     
+        if (err == "error") {
+            setErrorMessage("Invalid Credentials");
+        }
+        else {
+            setErrorMessage("");
+            window.location.reload();
+            
+        }
     }
 
-    const handleRegister = () => {
-        services.loginOrRegister(newUser, newPassword, "register");
-        window.location.reload();
+    const handleRegister = async () => {
+        const err = await services.loginOrRegister(newUser, newPassword, "register");    
+        console.log(err); 
+        if (err == "error") {
+            setErrorMessage("Username already exists");
+        }
+        else {
+            setErrorMessage("");
+            window.location.reload();
+            
+        }
     }
+
 
     return (
     <div className="todo-app">
@@ -28,7 +46,7 @@ const Login = () => {
             <button type="submit">Login</button>
             <button type="button" id="registerBtn" onClick={handleRegister}>Register</button>
 
-            <p id="error"></p>
+            <p id="error">{errorMessage}</p>
         </form>
     </div>
     )
